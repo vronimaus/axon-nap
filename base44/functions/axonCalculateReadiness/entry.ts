@@ -18,6 +18,14 @@ import { createClient } from 'npm:@base44/sdk@0.8.25';
  */
 
 Deno.serve(async (req) => {
+  // Sicherheits-Check 12.11.2026: Wie ingestAxonReadiness nur mit NMS_API_KEY.
+  // Vorher konnte jeder fuer beliebige E-Mail-Adressen Readiness-Daten anlegen.
+  const expectedKey = Deno.env.get('NMS_API_KEY');
+  const givenKey = (req.headers.get('Authorization') || '').replace('Bearer ', '').trim();
+  if (!expectedKey || givenKey !== expectedKey) {
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     // Service-Role Client für cross-app Kommunikation
     const base44 = createClient({
