@@ -198,6 +198,9 @@ export default function Landing() {
           <p className="text-slate-600 text-[10px] max-w-md mx-auto leading-relaxed">
             AXON ist ein Performance- und Mobility-Tool. Kein medizinisches Gerät, keine medizinische Diagnose oder Behandlung. Bei akuten oder anhaltenden Beschwerden konsultiere eine medizinische Fachperson.
           </p>
+          <p className="mt-3 text-slate-500 text-[10px]">
+            Website: <a href="https://able-rise.de/" className="hover:text-cyan-400 transition-colors">able &amp; rise</a>
+          </p>
         </div>
       </footer>
     </div>
