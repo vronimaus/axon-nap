@@ -346,6 +346,9 @@ export default function Layout({ children, currentPageName }) {
               <p className="text-zinc-700 text-[10px] uppercase tracking-[0.3em] font-medium">
                 AXON-nap · Neuro-Athletic-Protocol · 2026
               </p>
+              <p className="mt-2 text-zinc-600 text-[10px]">
+                Website: <a href="https://able-rise.de/" className="hover:text-zinc-400 transition-colors">able &amp; rise</a>
+              </p>
             </div>
           </footer>
           )}
